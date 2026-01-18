@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #container {
+      text-align: center;
+      color: white;
+    }
+
+    button {
+      font-size: 26px;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 50px;
+      display: none;
+      animation: pop 1s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 70px;
+      border-radius: 50%;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="container">
+  <button onclick="showBirthday()">Click here 🎁</button>
+  <div id="message"></div>
+</div>
+
+<script>
+  function showBirthday() {
+    let name = prompt("Enter the birthday person's name:");
+    let msg = document.getElementById("message");
+
+    msg.innerHTML = "🎂 Happy Birthday, " + name + "! 🎉<br>Have an amazing day! 💖";
+    msg.style.display = "block";
+
+    createBalloons();
+  }
+
+  function createBalloons() {
+    for (let i = 0; i < 20; i++) {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+
+      let colors = ["#ff4d4d", "#ffd93d", "#6bcBef", "#6BCF63", "#c77dff"];
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = 5 + Math.random() * 5 + "s";
+
+      document.body.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 10000);
+    }
+  }
+</script>
+
+</body>
+</html>
